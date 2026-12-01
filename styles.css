@@ -5,7 +5,8 @@
 html, body {
     padding: 0;
     margin: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     font-family: 'Open Sans', sans-serif;
 }
 
@@ -13,30 +14,33 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
+
     min-height: 100vh;
     width: 100%;
-
+    padding: 20px 0;
     background-color: rgb(230, 255, 255);
 }
 
 #calendar {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     grid-template-rows: repeat(5, 1fr);
-    gap: 20px;
+    width: min(90vw, 900px);
+    gap: clamp(6px, 2vw, 20px);
 }
 
 .calendar_square {
     position: relative;
     isolation: isolate;
+    aspect-ratio: 1 / 1;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 160px;
-    height: 160px;
-    font-size: 36px;
+    width: 100%;
+    height: auto;
+    font-size: clamp(20px, 5vw, 36px);
     font-weight: 700;
 
     border: none;
@@ -103,9 +107,8 @@ html, body {
     background: white;
     padding: 25px 15px 15px;
 
-    width: 100%;
-    max-width: 800px;
-    max-height: 90vh;
+    width: min(95vw, 800px);
+    max-height: 90dvh;
 
     overflow-y: auto;
     overflow-x: hidden;
@@ -188,5 +191,30 @@ html, body {
     }
     to {
         opacity: 1;
+    }
+}
+
+@media (min-width: 601px) {
+    #main {
+        padding: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        padding: 20px 15px;
+    }
+
+    .modal-title {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    #calendar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto;
+        width: min(90vw, 420px);
+        gap: 12px;
     }
 }
