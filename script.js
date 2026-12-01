@@ -1,9 +1,13 @@
 let adventContent = {};
 let preloadedAssets = [];
 let order = [7, 10, 14, 5, 23, 8, 4, 1, 19, 21, 6, 2, 22, 25, 16, 9, 17, 20, 24, 13, 15, 11, 12, 18, 3];
-const openedDaysStorageKey = 'adventCalendarOpenedDays';
-let openedDays = loadOpenedDays();
 
+const modalContainer = document.getElementById('modal-container');
+const container = document.getElementById('snow-container');
+const openedDaysStorageKey = 'adventCalendarOpenedDays';
+const flakeCount = 80;
+
+let openedDays = loadOpenedDays();
 let today = new Date();
 
 // Lock calendar days progressively until December 25th
@@ -11,8 +15,8 @@ let currentDay = 0;
 
 if (today.getFullYear() === 2026) {
     if (today.getMonth() === 11) {
-        currentDay = today.getDate();
-        // currentDay = 25
+        // currentDay = today.getDate();
+        currentDay = 25
     } else if (today > new Date(2026, 11, 25)) {
         currentDay = 25;
     }
@@ -20,7 +24,6 @@ if (today.getFullYear() === 2026) {
     currentDay = 25;
 }
 
-let modalContainer = document.getElementById('modal-container');
 modalContainer.addEventListener('click', (event) => {
     if (event.target === modalContainer) {
         closeModal();
@@ -395,51 +398,11 @@ function closeModal() {
     container.innerHTML = '';
 }
 
-function startNextDayTimer() {
-    const timerBox = document.getElementById('next-day-timer');
-    const clockEl = document.getElementById('countdown-clock');
-    const labelEl = timerBox?.querySelector('.timer-label');
-    if (!timerBox || !clockEl) return;
-
-    function updateTimer() {
-        const now = new Date();
-
-        // If December 25 or later, all doors are unlocked
-        if (now.getFullYear() > 2026 || (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 25)) {
-            if (labelEl) labelEl.textContent = 'Merry Christmas! All doors unlocked';
-            clockEl.style.display = 'none';
-            return;
-        }
-
-        // Next midnight (or Dec 1, 2026 midnight if before December)
-        const target = (now.getFullYear() === 2026 && now.getMonth() < 11)
-            ? new Date(2026, 11, 1, 0, 0, 0)
-            : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-
-        const diff = Math.max(0, target - now);
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-
-        const pad = (n) => String(n).padStart(2, '0');
-        clockEl.textContent = days > 0
-            ? `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
-            : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-    }
-
-    updateTimer();
-    setInterval(updateTimer, 1000);
-}
-
 async function start() {
     await loadContent();
     preloadAllAssets();
-    startNextDayTimer();
     init();
 }
-const container = document.getElementById('snow-container');
-const flakeCount = 80;
 
 for (let i = 0; i < flakeCount; i++) {
   const flake = document.createElement('div');
@@ -473,6 +436,5 @@ document.getElementById('reset-calendar')?.addEventListener('click', () => {
         square.classList.add('rotating-border');
     });
 });
-
 
 start();

@@ -47,20 +47,6 @@ body {
     user-select: none;
 }
 
-@media (max-width: 600px) {
-    #calendar {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-rows: auto;
-        width: min(90vw, 420px);
-        gap: 12px;
-    }
-
-    .advent-timer {
-        padding: 7px 14px;
-        gap: 8px;
-    }
-}
-
 #calendar {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -141,29 +127,19 @@ body {
 .calendar_square.completed::after {
   content: "✓";
   position: absolute;
-  top: 0.25em;
-  right: 0.3em;
+  top: 0.75em;
+  right: 0.6em;
   color: #16a34a;
-  font-size: 0.5em;
+  font-size: 0.6em;
   line-height: 1;
 }
 
-/* ---------- Rotating Dotted Border ---------- */
-@keyframes spin {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
 .calendar_square.rotating-border {
-  --border-radius: 0.5rem;
-  --border-size: 0.25rem;
+  --border-radius: 0.1rem;
+  --border-size: 0.2rem;
   --border-bg: repeating-conic-gradient(
     red 0deg 10deg,
-    transparent 10deg 20deg
+    transparent 10deg 15deg
   );
 
   overflow: hidden;
@@ -194,7 +170,7 @@ body {
   z-index: -1;
 }
 
-/* ---------- Modal ---------- */
+/* Modal */
 #modal-container {
   position: fixed;
   inset: 0;
@@ -254,7 +230,6 @@ body {
   margin: 15px auto;
 }
 
-/* Modernized MP4 Video Player */
 .modal video {
   display: block;
   width: 100%;
@@ -368,34 +343,6 @@ body {
     background 0.2s;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@media (max-width: 600px) {
-  #calendar {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto;
-    width: min(90vw, 420px);
-    gap: 12px;
-  }
-}
-
-@media (max-width: 480px) {
-  .modal-content {
-    padding: 20px 15px;
-  }
-
-  .modal-title {
-    font-size: 22px;
-  }
-}
-
 .poem-box {
     width: 100%;
     max-width: 540px;
@@ -501,34 +448,6 @@ body {
     transform: rotate(45deg) scale(1.2);
 }
 
-@media (max-width: 480px) {
-    .poem-box {
-        padding: 20px 10px 16px;
-        min-height: 300px;
-    }
-
-    .poem-box .poem-text {
-        font-size: 14px;
-        gap: 14px;
-    }
-
-    .poem-box .verse-block {
-        min-height: auto;
-    }
-}
-
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.65;
-  }
-  50% {
-    transform: translateY(3px);
-    opacity: 1;
-  }
-}
-
 #snow-container {
   position: fixed;
   top: 0;
@@ -548,14 +467,6 @@ body {
   animation: fall linear infinite;
 }
 
-@keyframes fall {
-  0% {
-    transform: translateY(-10vh) translateX(0);
-  }
-  100% {
-    transform: translateY(110vh) translateX(var(--drift));
-  }
-}
 
 #reset-calendar {
     position: fixed;
@@ -590,8 +501,98 @@ body {
     transform: scale(0.96);
 }
 
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+  }
+  100% {
+    transform: translateY(110vh) translateX(var(--drift));
+  }
+}
+
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  #calendar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    width: min(90vw, 420px);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 20px 15px;
+  }
+
+  .modal-title {
+    font-size: 22px;
+  }
+}
+
 @media (max-width: 600px) {
     #main {
         padding-bottom: 72px;
+    }
+}
+
+@media (max-width: 600px) {
+    #calendar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto;
+        width: min(90vw, 420px);
+        gap: 12px;
+    }
+
+    .advent-timer {
+        padding: 7px 14px;
+        gap: 8px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .poem-box {
+        padding: 20px 10px 16px;
+        min-height: 300px;
+    }
+
+    .poem-box .poem-text {
+        font-size: 14px;
+        gap: 14px;
+    }
+
+    .poem-box .verse-block {
+        min-height: auto;
     }
 }
