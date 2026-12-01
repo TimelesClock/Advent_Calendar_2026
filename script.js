@@ -1,6 +1,8 @@
 let adventContent = {};
 let preloadedAssets = [];
 let order = [7, 10, 14, 5, 23, 8, 4, 1, 19, 21, 6, 2, 22, 25, 16, 9, 17, 20, 24, 13, 15, 11, 12, 18, 3];
+const openedDaysStorageKey = 'adventCalendarOpenedDays';
+let openedDays = loadOpenedDays();
 
 let today = new Date();
 
@@ -10,6 +12,7 @@ let currentDay = 0;
 if (today.getFullYear() === 2026) {
     if (today.getMonth() === 11) {
         currentDay = today.getDate();
+        // currentDay = 25
     } else if (today > new Date(2026, 11, 25)) {
         currentDay = 25;
     }
@@ -30,7 +33,11 @@ function init() {
     calendar.addEventListener('click', (event) => {
         let square = event.target.closest('.calendar_square');
         if (!square || Number(square.dataset.day) > currentDay) return;
-        let day = square.dataset.day;
+        let day = Number(square.dataset.day);
+        openedDays.add(day);
+        square.classList.remove('rotating-border');
+        square.classList.add('completed');
+        saveOpenedDays();
         createModal(day);
     });
 
@@ -44,10 +51,40 @@ function init() {
             calendar_square.classList.add('locked');
         } else {
             calendar_square.classList.add('unlocked');
+            if (openedDays.has(date_number)) {
+                calendar_square.classList.add('completed');
+            } else {
+                calendar_square.classList.add('rotating-border');
+            }
         }
 
         calendar.appendChild(calendar_square);
     });
+}
+
+function loadOpenedDays() {
+    try {
+        const storedDays = localStorage.getItem(openedDaysStorageKey);
+        if (!storedDays) return new Set();
+
+        const parsedDays = JSON.parse(storedDays);
+        if (!Array.isArray(parsedDays)) {
+            throw new Error('Stored opened days must be an array');
+        }
+
+        return new Set(parsedDays.map(Number).filter(day => order.includes(day)));
+    } catch (error) {
+        console.error('Failed to load opened calendar days from browser storage', error);
+        return new Set();
+    }
+}
+
+function saveOpenedDays() {
+    try {
+        localStorage.setItem(openedDaysStorageKey, JSON.stringify([...openedDays]));
+    } catch (error) {
+        console.error('Failed to save opened calendar days to browser storage', error);
+    }
 }
 
 async function loadContent() {
@@ -83,6 +120,170 @@ function preloadAllAssets() {
     });
 }
 
+function parsePoemText(rawText, author = '') {
+    const sections = rawText
+        .replace(/\r\n/g, '\n')
+        .trim()
+        .split(/\n\s*\n/)
+        .map(block => block.trim())
+        .filter(Boolean);
+
+    const title = sections[0] || '';
+    const verses = sections.slice(1);
+
+    return {
+        title,
+        subtitle: '(Special Poem For Advent Calendar)',
+        author: author ? `By ${author}` : '',
+        verses
+    };
+}
+
+function createPoemElement({ title, subtitle, author, verses }) {
+    const poemBox = document.createElement('div');
+    poemBox.className = 'poem-box';
+
+    const topInfo = document.createElement('div');
+    topInfo.className = 'top-info';
+
+    if (title) {
+        const mainTitle = document.createElement('div');
+        mainTitle.className = 'main-title';
+        mainTitle.textContent = title;
+        topInfo.appendChild(mainTitle);
+    }
+
+    if (subtitle) {
+        const subTitle = document.createElement('div');
+        subTitle.className = 'sub-title';
+        subTitle.textContent = subtitle;
+        topInfo.appendChild(subTitle);
+    }
+
+    if (author) {
+        const authorName = document.createElement('div');
+        authorName.className = 'author-name';
+        authorName.textContent = author;
+        topInfo.appendChild(authorName);
+    }
+
+    const poemText = document.createElement('div');
+    poemText.className = 'poem-text';
+
+    const dotsRow = document.createElement('div');
+    dotsRow.className = 'dots-row';
+
+    const dots = verses.map(() => {
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dotsRow.appendChild(dot);
+        return dot;
+    });
+
+    poemBox.append(topInfo, poemText, dotsRow);
+
+    let step = 0;
+    let busy = false;
+
+    function makeArrow(isFirst = false) {
+        const arrow = document.createElement('span');
+        arrow.className = isFirst ? 'next-arrow first' : 'next-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.innerHTML = `${isFirst ? '<span>Click</span>' : ''}<svg viewBox="0 0 12 12"><polygon points="1,2 11,2 6,10"/></svg>`;
+        return arrow;
+    }
+
+    function clearArrow() {
+        const oldArrow = poemText.querySelector('.next-arrow');
+        if (oldArrow) oldArrow.remove();
+    }
+
+    function updateDots() {
+        dots.forEach((dot, idx) => {
+            dot.classList.toggle('done', idx < step);
+        });
+    }
+
+    function setupPoem() {
+        poemText.innerHTML = '';
+        step = 0;
+        busy = false;
+
+        verses.forEach((verse, idx) => {
+            const p = document.createElement('p');
+            p.className = 'verse-block';
+
+            const lines = verse.split('\n');
+            lines.forEach((line, lineIdx) => {
+                const words = line.split(' ');
+                words.forEach((word, wordIdx) => {
+                    const wordSpan = document.createElement('span');
+                    wordSpan.className = 'word';
+
+                    for (const ch of word) {
+                        const span = document.createElement('span');
+                        span.className = 'letter';
+                        span.textContent = ch;
+                        wordSpan.appendChild(span);
+                    }
+
+                    p.appendChild(wordSpan);
+
+                    if (wordIdx < words.length - 1) {
+                        p.appendChild(document.createTextNode(' '));
+                    }
+                });
+
+                if (lineIdx < lines.length - 1) {
+                    p.appendChild(document.createElement('br'));
+                }
+            });
+
+            if (idx === 0) {
+                p.appendChild(makeArrow(true));
+            }
+
+            poemText.appendChild(p);
+        });
+
+        updateDots();
+    }
+
+    function showNextVerse() {
+        if (step >= verses.length || busy) return;
+
+        busy = true;
+        clearArrow();
+
+        const blocks = poemText.querySelectorAll('.verse-block');
+        const currentBlock = blocks[step];
+        const letters = currentBlock.querySelectorAll('.letter');
+        const speed = 25;
+        const nextStep = step + 1;
+
+        letters.forEach((span, idx) => {
+            setTimeout(() => {
+                span.classList.add('show');
+
+                if (idx === letters.length - 1) {
+                    busy = false;
+                    if (nextStep < verses.length) {
+                        currentBlock.appendChild(makeArrow(false));
+                    }
+                }
+            }, idx * speed);
+        });
+
+        step = nextStep;
+        updateDots();
+    }
+
+    poemBox.addEventListener('click', showNextVerse);
+    setupPoem();
+
+    return poemBox;
+}
+
 async function createModal(day) {
     let content = adventContent[day];
     if (!content) return;
@@ -104,17 +305,23 @@ async function createModal(day) {
     for (const item of content.media) {
         let media;
 
-        if (item.type === 'text') {
-            media = document.createElement('div');
-            media.classList.add('modal-text');
-
+        if (item.type === 'text' || item.type === 'poem') {
             let response = await fetch(item.src);
 
             if (!response.ok) {
                 throw new Error('Failed to load text file');
             }
 
-            media.innerText = await response.text();
+            const rawText = await response.text();
+
+            if (item.type === 'poem') {
+                const parsedPoem = parsePoemText(rawText, content.username);
+                media = createPoemElement(parsedPoem);
+            } else {
+                media = document.createElement('div');
+                media.classList.add('modal-text');
+                media.innerText = rawText;
+            }
         }
 
         if (item.type === 'image') {
@@ -165,7 +372,8 @@ async function createModal(day) {
     modal.appendChild(modalContent);
 
     let closeButton = document.createElement('button');
-    closeButton.innerText = 'x';
+    // closeButton.innerText = 'x';
+    closeButton.classList.add('modal-close');
     closeButton.addEventListener('click', closeModal);
 
     modal.appendChild(closeButton);
@@ -178,15 +386,93 @@ async function createModal(day) {
 function closeModal() {
     let container = document.getElementById('modal-container');
 
+    container.querySelectorAll('video, audio').forEach(media => {
+        media.pause();
+        media.src = '';
+    });
+
     container.style.display = 'none';
     container.innerHTML = '';
 }
 
+function startNextDayTimer() {
+    const timerBox = document.getElementById('next-day-timer');
+    const clockEl = document.getElementById('countdown-clock');
+    const labelEl = timerBox?.querySelector('.timer-label');
+    if (!timerBox || !clockEl) return;
+
+    function updateTimer() {
+        const now = new Date();
+
+        // If December 25 or later, all doors are unlocked
+        if (now.getFullYear() > 2026 || (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 25)) {
+            if (labelEl) labelEl.textContent = 'Merry Christmas! All doors unlocked';
+            clockEl.style.display = 'none';
+            return;
+        }
+
+        // Next midnight (or Dec 1, 2026 midnight if before December)
+        const target = (now.getFullYear() === 2026 && now.getMonth() < 11)
+            ? new Date(2026, 11, 1, 0, 0, 0)
+            : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+
+        const diff = Math.max(0, target - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        const pad = (n) => String(n).padStart(2, '0');
+        clockEl.textContent = days > 0
+            ? `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
+            : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+}
 
 async function start() {
     await loadContent();
     preloadAllAssets();
+    startNextDayTimer();
     init();
 }
+const container = document.getElementById('snow-container');
+const flakeCount = 80;
+
+for (let i = 0; i < flakeCount; i++) {
+  const flake = document.createElement('div');
+  flake.classList.add('snowflake');
+
+  const size = Math.random() * 10 + 2 + 'px';
+  const left = Math.random() * 100 + 'vw';
+  const duration = Math.random() * 5 + 5 + 's';
+  const delay = Math.random() * -10 + 's';
+  const drift = (Math.random() - 0.5) * 100 + 'px';
+
+  flake.style.width = size;
+  flake.style.height = size;
+  flake.style.left = left;
+  flake.style.animationDuration = duration;
+  flake.style.animationDelay = delay;
+  flake.style.opacity = Math.random() * 0.6 + 0.3;
+  flake.style.setProperty('--drift', drift);
+
+  container.appendChild(flake);
+}
+
+document.getElementById('reset-calendar')?.addEventListener('click', () => {
+    if (!confirm('Reset all opened calendar days?')) return;
+
+    openedDays.clear();
+    localStorage.removeItem(openedDaysStorageKey);
+
+    document.querySelectorAll('.calendar_square.unlocked').forEach((square) => {
+        square.classList.remove('completed');
+        square.classList.add('rotating-border');
+    });
+});
+
 
 start();

@@ -16,7 +16,7 @@
         "username": "Neru Akita",
         "media": [
             {
-                "type": "text",
+                "type": "poem",
                 "src": "./assets/Neru_Akita_1.txt"
             }
         ]

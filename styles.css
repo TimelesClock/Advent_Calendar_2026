@@ -1,213 +1,50 @@
-* {
-    box-sizing: border-box;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-html, body {
-    padding: 0;
-    margin: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    font-family: 'Open Sans', sans-serif;
+html,
+body {
+  padding: 0;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: "Open Sans", sans-serif;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
 }
 
 #main {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: clamp(10px, 2vh, 18px);
 
-    min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
-    padding: 20px 0;
+    padding: clamp(12px, 2.5vh, 24px) 0;
     background-color: rgb(230, 255, 255);
 }
 
-#calendar {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-template-rows: repeat(5, 1fr);
-    width: min(90vw, 900px);
-    gap: clamp(6px, 2vw, 20px);
-}
-
-.calendar_square {
+.advent-timer {
     position: relative;
-    isolation: isolate;
-    aspect-ratio: 1 / 1;
-
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 10px;
 
-    width: 100%;
-    height: auto;
-    font-size: clamp(20px, 5vw, 36px);
-    font-weight: 700;
+    padding: 5px 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    border: 2px solid transparent;
 
-    border: none;
-    border-radius: 3px;
-    cursor: pointer;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+
     user-select: none;
-}
-
-.calendar_square::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background-color: rgba(128, 128, 128, 0.2);
-    border: 1px solid gray;
-    border-radius: 3px;
-
-    z-index: -1;
-    transition: transform 0.2s ease;
-}
-
-.calendar_square:hover::before {
-    transform: scale(1.05);
-}
-
-.calendar_square:active::before {
-    transform: scale(0.95);
-}
-
-.calendar_square.locked {
-    opacity: 0.4;
-    cursor: default;
-    pointer-events: none;
-}
-
-.calendar_square.unlocked {
-    opacity: 1;
-    cursor: pointer;
-    pointer-events: all;
-}
-
-#modal-container {
-    position: fixed;
-    inset: 0;
-
-    display: none;
-    align-items: center;
-    justify-content: center;
-
-    padding: 20px;
-    box-sizing: border-box;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
-
-    animation: fadeIn 0.25s ease-out;
-}
-
-.modal {
-    position: relative;
-
-    justify-content: center;
-    align-items: center;
-
-    background: white;
-    padding: 25px 15px 15px;
-
-    width: min(95vw, 800px);
-    max-height: 90dvh;
-
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-width: thin;
-}
-
-.modal-content {
-    padding: 15px 10px;
-}
-
-.modal-title {
-    margin: 0 0px 25px 0;
-    font-size: 24px;
-    font-weight: 700;
-}
-
-.modal-text {
-    padding: 20px;
-    text-align: center;
-
-    white-space: pre-wrap;
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-.modal img {
-    display: block;
-    max-width: 90%;
-    height: auto;
-    margin: 15px auto;
-}
-
-.modal video {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin-bottom: 15px;
-}
-
-.modal video {
-    max-height: 70vh;
-}
-
-.modal audio {
-    display: block;
-    max-width: 100%;
-    margin: 15px auto;
-}
-
-.modal video {
-    max-height: 70vh;
-}
-
-.modal button {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-
-    width: 36px;
-    height: 36px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: white;
-    border: none;
-    border-radius: 50%;
-
-    font-size: 36px;
-    line-height: 1;
-    cursor: pointer;
-
-    transition: color 0.2s, background 0.2s;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-@media (min-width: 601px) {
-    #main {
-        padding: 0;
-    }
-}
-
-@media (max-width: 480px) {
-    .modal-content {
-        padding: 20px 15px;
-    }
-
-    .modal-title {
-        font-size: 22px;
-    }
 }
 
 @media (max-width: 600px) {
@@ -216,5 +53,545 @@ html, body {
         grid-template-rows: auto;
         width: min(90vw, 420px);
         gap: 12px;
+    }
+
+    .advent-timer {
+        padding: 7px 14px;
+        gap: 8px;
+    }
+}
+
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(5, 1fr);
+    width: min(90vw, calc(100dvh - clamp(86px, 12vh, 118px)), 900px);
+    gap: clamp(6px, 1.5vmin, 20px);
+}
+
+.calendar_square {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1 / 1;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: clamp(8px, 1.5vw, 14px);
+
+  width: 100%;
+  height: auto;
+  font-size: clamp(20px, 5vw, 36px);
+  font-weight: 700;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.calendar_square::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-color: rgba(128, 128, 128, 0.2);
+
+  z-index: -1;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.calendar_square:not(.rotating-border):not(.completed):hover::before {
+  transform: scale(1.15);
+}
+
+.calendar_square:not(.rotating-border):not(.completed):active::before {
+  transform: scale(0.95);
+}
+
+.calendar_square.locked {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+  border: 4px dashed;
+  border-radius: 0.5rem;
+}
+
+.calendar_square.unlocked {
+  opacity: 1;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.calendar_square.completed {
+  color: #15803d;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 0 4px #79a388;
+  transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calendar_square.completed::before {
+  background-color: rgba(34, 197, 94, 0.16);
+}
+
+.calendar_square.completed:hover::before {
+  background-color: rgba(34, 197, 94, 0.28);
+}
+
+.calendar_square.completed::after {
+  content: "✓";
+  position: absolute;
+  top: 0.25em;
+  right: 0.3em;
+  color: #16a34a;
+  font-size: 0.5em;
+  line-height: 1;
+}
+
+/* ---------- Rotating Dotted Border ---------- */
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.calendar_square.rotating-border {
+  --border-radius: 0.5rem;
+  --border-size: 0.25rem;
+  --border-bg: repeating-conic-gradient(
+    red 0deg 10deg,
+    transparent 10deg 20deg
+  );
+
+  overflow: hidden;
+  border-radius: var(--border-radius);
+}
+
+.calendar_square.rotating-border::before {
+  content: "";
+  position: absolute;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: calc(100% * 1.7);
+  padding-bottom: calc(100% * 1.7);
+  background: var(--border-bg);
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+  z-index: -2;
+  animation: spin 15s linear infinite;
+}
+
+.calendar_square.rotating-border::after {
+  content: "";
+  position: absolute;
+  inset: var(--border-size);
+  background: white;
+  border-radius: calc(var(--border-radius) - var(--border-size));
+  z-index: -1;
+}
+
+/* ---------- Modal ---------- */
+#modal-container {
+  position: fixed;
+  inset: 0;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+
+  animation: fadeIn 0.25s ease-out;
+}
+
+.modal {
+  position: relative;
+
+  justify-content: center;
+  align-items: center;
+
+  background: white;
+  padding: 25px 15px 15px;
+
+  width: min(95vw, 800px);
+  max-height: 90dvh;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+
+.modal-content {
+  padding: 15px 10px;
+}
+
+.modal-title {
+  margin: 0 0 25px 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.modal-text {
+  padding: 20px;
+  text-align: center;
+
+  white-space: pre-wrap;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.modal img {
+  display: block;
+  max-width: 90%;
+  height: auto;
+  margin: 15px auto;
+}
+
+/* Modernized MP4 Video Player */
+.modal video {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  max-height: 65dvh;
+  margin: 16px auto;
+  border-radius: 12px;
+  background: #0f172a;
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.15),
+    0 4px 10px -2px rgba(0, 0, 0, 0.08);
+  outline: none;
+}
+
+.modal audio {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: 48px;
+  margin: 20px auto;
+  border-radius: 999px;
+  background: #f1f5f9;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  outline: none;
+}
+
+.modal audio::-webkit-media-controls-panel {
+  background-color: #f1f5f9;
+  border-radius: 999px;
+}
+
+.modal audio::-webkit-media-controls-play-button,
+.modal audio::-webkit-media-controls-mute-button {
+  border-radius: 50%;
+}
+
+.modal audio::-webkit-media-controls-current-time-display,
+.modal audio::-webkit-media-controls-time-remaining-display {
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.modal-close::before,
+.modal-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 2px;
+  background-color: #333333;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.modal-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.modal-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Hover and keyboard focus states */
+.modal-close:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.modal-close:focus-visible {
+  outline: 2px solid #005fcc;
+  outline-offset: 2px;
+}
+
+.modal button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: white;
+  border: none;
+  border-radius: 50%;
+
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  #calendar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    width: min(90vw, 420px);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 20px 15px;
+  }
+
+  .modal-title {
+    font-size: 22px;
+  }
+}
+
+.poem-box {
+    width: 100%;
+    max-width: 540px;
+    min-height: 360px;
+    margin: 0 auto;
+    padding: 32px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+}
+
+.poem-box .top-info {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.poem-box .main-title {
+    font-weight: 700;
+    font-size: 18px;
+    text-decoration: underline;
+    margin-bottom: 6px;
+}
+
+.poem-box .sub-title,
+.poem-box .author-name {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.poem-box .poem-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    line-height: 1.65;
+    text-align: center;
+}
+
+.poem-box .verse-block {
+    min-height: 6.6em;
+    margin: 0;
+    position: relative;
+}
+
+.poem-box .word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.poem-box .letter {
+    opacity: 0;
+    display: inline-block;
+    transform: translateY(4px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.poem-box .letter.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.poem-box .next-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin-left: 7px;
+    animation: bob 0.85s infinite ease-in-out;
+}
+
+.poem-box .next-arrow.first {
+    letter-spacing: 0.08em;
+    gap: 6px;
+}
+
+.poem-box .next-arrow svg {
+    width: 10px;
+    height: 10px;
+    fill: currentColor;
+}
+
+.poem-box .dots-row {
+    margin-top: 26px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.poem-box .dot {
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    border: 1px solid currentColor;
+    opacity: 0.35;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.poem-box .dot.done {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.2);
+}
+
+@media (max-width: 480px) {
+    .poem-box {
+        padding: 20px 10px 16px;
+        min-height: 300px;
+    }
+
+    .poem-box .poem-text {
+        font-size: 14px;
+        gap: 14px;
+    }
+
+    .poem-box .verse-block {
+        min-height: auto;
+    }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+#snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+  }
+  100% {
+    transform: translateY(110vh) translateX(var(--drift));
+  }
+}
+
+#reset-calendar {
+    position: fixed;
+    right: clamp(14px, 2.5vw, 24px);
+    bottom: calc(clamp(14px, 2.5vh, 24px) + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+
+    padding: 8px 14px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    font-family: 'Open Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+#reset-calendar:hover {
+    background: #ffffff;
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.3);
+    transform: translateY(-1px);
+}
+
+#reset-calendar:active {
+    transform: scale(0.96);
+}
+
+@media (max-width: 600px) {
+    #main {
+        padding-bottom: 72px;
     }
 }
