@@ -1,0 +1,70 @@
+{
+    "1": {
+        "username": "sansxl78",
+        "media": [
+            {
+                "type": "video",
+                "src": "./assets/sansxl78.mp4"
+            },
+            {
+                "type": "audio",
+                "src": "./assets/sansxl78.mp3"
+            }
+        ]
+    },
+    "2": {
+        "username": "Neru Akita",
+        "media": [
+            {
+                "type": "text",
+                "src": "./assets/Neru_Akita_1.txt"
+            }
+        ]
+    },
+    "3": {
+        "username": "OtodusMega",
+        "media": [
+            {
+                "type": "image",
+                "src": "./assets/Mega_8.png"
+            },
+            {
+                "type": "image",
+                "src": "./assets/Mega_1.png"
+            },
+            {
+                "type": "image",
+                "src": "./assets/Mega_2.png"
+            },
+            {
+                "type": "image",
+                "src": "./assets/Mega_3.png"
+            },
+            {
+                "type": "image",
+                "src": "./assets/Mega_4.png"
+            },
+            {
+                "type": "image",
+                "src": "./assets/Mega_5.png"
+            },
+            {
+                "type": "image",
+                "src": "./assets/Mega_6.png"
+            },
+            {
+                "type": "image",
+                "src": "./assets/Mega_7.png"
+            }
+        ]
+    },
+        "4": {
+        "username": "Bread",
+        "media": [
+            {
+                "type": "image",
+                "src": "./assets/Bread_1.png"
+            }
+        ]
+    }
+}
