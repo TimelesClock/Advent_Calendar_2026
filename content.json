@@ -75,5 +75,14 @@
                 "src":"./assets/Nill.m4v"
             }
         ]
+    },
+    "6":{
+        "username":"Orlando",
+        "media":[
+            {
+                "type":"image",
+                "src":"./assets/Orlando_1.png"
+            }
+        ]
     }
 }
