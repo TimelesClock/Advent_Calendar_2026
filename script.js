@@ -115,6 +115,11 @@ function preloadAllAssets() {
                 asset.src = item.src;
                 asset.load();
             }
+            if(item.type === 'html') {
+                asset = document.createElement('iframe');
+                asset.src = item.src;
+                asset.style.display = 'none';
+            }
 
             if (asset) {
                 preloadedAssets.push(asset);
@@ -328,8 +333,20 @@ async function createModal(day) {
         }
 
         if (item.type === 'image') {
-            media = document.createElement('img');
-            media.src = item.src;
+            const imageWrapper = document.createElement('div');
+            imageWrapper.className = 'modal-image-wrapper';
+
+            const img = document.createElement('img');
+            img.src = item.src;
+
+            const originalBtn = document.createElement('button');
+            originalBtn.type = 'button';
+            originalBtn.className = 'btn show-original-btn';
+            originalBtn.textContent = 'Show Original Image';
+            originalBtn.addEventListener('click', () => openOriginalImageOverlay(item.src));
+
+            imageWrapper.append(img, originalBtn);
+            media = imageWrapper;
         }
 
         if (item.type === 'video') {
@@ -344,6 +361,20 @@ async function createModal(day) {
             media.controls = true;
             media.volume = 0.2;
             media.src = item.src;
+        }
+
+        if (item.type === 'iframe') {
+            const placeholder = document.createElement('div');
+            placeholder.className = 'iframe-play-placeholder';
+
+            const playBtn = document.createElement('button');
+            playBtn.type = 'button';
+            playBtn.className = 'btn';
+            playBtn.innerHTML = '▶ Play';
+            playBtn.addEventListener('click', () => openIframeOverlay(item.src));
+
+            placeholder.appendChild(playBtn);
+            media = placeholder;
         }
 
         if (media) {
@@ -386,8 +417,94 @@ async function createModal(day) {
     container.style.display = 'flex';
 }
 
+function openIframeOverlay(src) {
+    document.body.style.overflow = 'hidden';
+
+    const fsOverlay = document.createElement('div');
+    fsOverlay.className = 'iframe-fullscreen-overlay';
+
+    const exitBtn = document.createElement('button');
+    exitBtn.type = 'button';
+    exitBtn.className = 'iframe-fullscreen-close';
+    exitBtn.innerHTML = '✕';
+    exitBtn.setAttribute('aria-label', 'Close');
+
+    const rotateWarning = document.createElement('div');
+    rotateWarning.className = 'rotate-device-warning';
+    rotateWarning.innerHTML = `
+        <div class="rotate-icon">📱↻</div>
+        <p>Please rotate your phone to landscape mode to play.</p>
+    `;
+
+    const activeIframe = document.createElement('iframe');
+    activeIframe.src = src;
+    activeIframe.allow = 'autoplay; gamepad';
+
+    fsOverlay.append(exitBtn, rotateWarning, activeIframe);
+    document.body.appendChild(fsOverlay);
+
+    const closeOverlay = () => {
+        activeIframe.src = 'about:blank';
+        fsOverlay.remove();
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', onKeyDown);
+    };
+
+    const onKeyDown = (e) => {
+        if (e.key === 'Escape') closeOverlay();
+    };
+
+    exitBtn.addEventListener('click', closeOverlay);
+    document.addEventListener('keydown', onKeyDown);
+}
+
+function openOriginalImageOverlay(src) {
+    document.body.style.overflow = 'hidden';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'image-fullscreen-overlay';
+
+    const exitBtn = document.createElement('button');
+    exitBtn.type = 'button';
+    exitBtn.className = 'iframe-fullscreen-close';
+    exitBtn.innerHTML = '✕';
+    exitBtn.setAttribute('aria-label', 'Close');
+
+    const scrollContainer = document.createElement('div');
+    scrollContainer.className = 'image-fullscreen-scroll';
+
+    const fullImg = document.createElement('img');
+    fullImg.src = src;
+
+    scrollContainer.appendChild(fullImg);
+    overlay.append(exitBtn, scrollContainer);
+    document.body.appendChild(overlay);
+
+    const closeOverlay = () => {
+        overlay.remove();
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', onKeyDown);
+    };
+
+    const onKeyDown = (e) => {
+        if (e.key === 'Escape') closeOverlay();
+    };
+
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay || e.target === scrollContainer) {
+            closeOverlay();
+        }
+    });
+
+    exitBtn.addEventListener('click', closeOverlay);
+    document.addEventListener('keydown', onKeyDown);
+}
+
 function closeModal() {
     let container = document.getElementById('modal-container');
+    document.querySelector('.iframe-fullscreen-overlay')?.remove();
+    document.querySelector('.image-fullscreen-overlay')?.remove();
+    document.body.style.overflow = '';
 
     container.querySelectorAll('video, audio').forEach(media => {
         media.pause();
