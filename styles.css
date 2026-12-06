@@ -15,61 +15,54 @@ body {
 }
 
 #main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(10px, 2vh, 18px);
-
-    min-height: 100dvh;
-    width: 100%;
-    padding: clamp(12px, 2.5vh, 24px) 0;
-    background-color: rgb(230, 255, 255);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vh, 18px);
+  min-height: 100dvh;
+  width: 100%;
+  padding: clamp(12px, 2.5vh, 24px) 0;
+  background-color: rgb(230, 255, 255);
 }
 
 .advent-timer {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    padding: 5px 5px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-    border: 2px solid transparent;
-
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
-
-    user-select: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  border: 2px solid transparent;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  user-select: none;
 }
 
 #calendar {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-template-rows: repeat(5, 1fr);
-    width: min(90vw, calc(100dvh - clamp(86px, 12vh, 118px)), 900px);
-    gap: clamp(6px, 1.5vmin, 20px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(5, 1fr);
+  width: min(90vw, calc(100dvh - clamp(86px, 12vh, 118px)), 900px);
+  gap: clamp(6px, 1.5vmin, 20px);
 }
 
 .calendar_square {
   position: relative;
   isolation: isolate;
   aspect-ratio: 1 / 1;
-
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
   padding: clamp(8px, 1.5vw, 14px);
-
   width: 100%;
   height: auto;
   font-size: clamp(20px, 5vw, 36px);
   font-weight: 700;
-
   cursor: pointer;
   user-select: none;
 }
@@ -78,9 +71,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-
   background-color: rgba(128, 128, 128, 0.2);
-
   z-index: -1;
   transition:
     transform 0.2s ease,
@@ -141,7 +132,6 @@ body {
     red 0deg 10deg,
     transparent 10deg 15deg
   );
-
   overflow: hidden;
   border-radius: var(--border-radius);
 }
@@ -170,35 +160,27 @@ body {
   z-index: -1;
 }
 
-/* Modal */
 #modal-container {
   position: fixed;
   inset: 0;
-
   display: none;
   align-items: center;
   justify-content: center;
-
   padding: 20px;
   box-sizing: border-box;
   background: rgba(0, 0, 0, 0.5);
   z-index: 1000;
-
   animation: fadeIn 0.25s ease-out;
 }
 
 .modal {
   position: relative;
-
   justify-content: center;
   align-items: center;
-
   background: white;
   padding: 25px 15px 15px;
-
   width: min(95vw, 800px);
   max-height: 90dvh;
-
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
@@ -217,7 +199,6 @@ body {
 .modal-text {
   padding: 20px;
   text-align: center;
-
   white-space: pre-wrap;
   font-size: 16px;
   line-height: 1.8;
@@ -308,7 +289,6 @@ body {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-/* Hover and keyboard focus states */
 .modal-close:hover {
   background-color: rgba(0, 0, 0, 0.08);
 }
@@ -318,134 +298,271 @@ body {
   outline-offset: 2px;
 }
 
-.modal button {
+.modal > button {
   position: absolute;
   top: 10px;
   right: 10px;
-
   width: 36px;
   height: 36px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: white;
   border: none;
   border-radius: 50%;
-
   font-size: 36px;
   line-height: 1;
   cursor: pointer;
-
   transition:
     color 0.2s,
     background 0.2s;
 }
 
+.modal-image-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 15px auto;
+}
+
+.modal-image-wrapper img {
+  margin: 0 auto 10px;
+}
+
+.show-original-btn {
+  padding: 6px 14px;
+  background-color: #f1f5f9;
+  color: #334155;
+  border-color: #cbd5e1;
+  border-radius: 999px;
+}
+
+.show-original-btn:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.image-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 99999;
+}
+
+.image-fullscreen-scroll {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  padding: 24px;
+}
+
+.image-fullscreen-scroll img {
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  display: block;
+}
+
+.iframe-play-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 220px;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.iframe-play-btn {
+  padding: 14px 32px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #d42426;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(212, 36, 38, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.iframe-play-btn:hover {
+  background: #b01c1e;
+  transform: scale(1.05);
+}
+
 .poem-box {
-    width: 100%;
-    max-width: 540px;
-    min-height: 360px;
-    margin: 0 auto;
-    padding: 32px 24px 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    cursor: pointer;
-    user-select: none;
+  width: 100%;
+  max-width: 540px;
+  min-height: 360px;
+  margin: 0 auto;
+  padding: 32px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
 }
 
 .poem-box .top-info {
-    text-align: center;
-    margin-bottom: 24px;
+  text-align: center;
+  margin-bottom: 24px;
 }
 
 .poem-box .main-title {
-    font-weight: 700;
-    font-size: 18px;
-    text-decoration: underline;
-    margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: underline;
+  margin-bottom: 6px;
 }
 
 .poem-box .sub-title,
 .poem-box .author-name {
-    font-size: 14px;
-    margin-bottom: 4px;
+  font-size: 14px;
+  margin-bottom: 4px;
 }
 
 .poem-box .poem-text {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 18px;
-    line-height: 1.65;
-    text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  line-height: 1.65;
+  text-align: center;
 }
 
 .poem-box .verse-block {
-    min-height: 6.6em;
-    margin: 0;
-    position: relative;
+  min-height: 6.6em;
+  margin: 0;
+  position: relative;
 }
 
 .poem-box .word {
-    display: inline-block;
-    white-space: nowrap;
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .poem-box .letter {
-    opacity: 0;
-    display: inline-block;
-    transform: translateY(4px);
-    transition: opacity 0.45s ease, transform 0.45s ease;
+  opacity: 0;
+  display: inline-block;
+  transform: translateY(4px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 .poem-box .letter.show {
-    opacity: 1;
-    transform: translateY(0);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .poem-box .next-arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    vertical-align: middle;
-    margin-left: 7px;
-    animation: bob 0.85s infinite ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-left: 7px;
+  animation: bob 0.85s infinite ease-in-out;
 }
 
 .poem-box .next-arrow.first {
-    letter-spacing: 0.08em;
-    gap: 6px;
+  letter-spacing: 0.08em;
+  gap: 6px;
 }
 
 .poem-box .next-arrow svg {
-    width: 10px;
-    height: 10px;
-    fill: currentColor;
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
 }
 
 .poem-box .dots-row {
-    margin-top: 26px;
-    display: flex;
-    justify-content: center;
-    gap: 6px;
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
 }
 
 .poem-box .dot {
-    width: 6px;
-    height: 6px;
-    transform: rotate(45deg);
-    border: 1px solid currentColor;
-    opacity: 0.35;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1px solid currentColor;
+  opacity: 0.35;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .poem-box .dot.done {
-    opacity: 1;
-    transform: rotate(45deg) scale(1.2);
+  opacity: 1;
+  transform: rotate(45deg) scale(1.2);
+}
+
+.iframe-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: #000;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iframe-fullscreen-overlay iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.iframe-fullscreen-close {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 100001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iframe-fullscreen-close:hover {
+  background: #d42426;
+}
+
+.rotate-device-warning {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #111;
+  color: #fff;
+  z-index: 100000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  font-size: 1.2rem;
+}
+
+.rotate-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
 }
 
 #snow-container {
@@ -467,38 +584,54 @@ body {
   animation: fall linear infinite;
 }
 
-
 #reset-calendar {
-    position: fixed;
-    right: clamp(14px, 2.5vw, 24px);
-    bottom: calc(clamp(14px, 2.5vh, 24px) + env(safe-area-inset-bottom, 0px));
-    z-index: 900;
-
-    padding: 8px 14px;
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(6px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-
-    font-family: 'Open Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: #475569;
-    cursor: pointer;
-    user-select: none;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  position: fixed;
+  right: clamp(14px, 2.5vw, 24px);
+  bottom: calc(clamp(14px, 2.5vh, 24px) + env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  padding: 8px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 #reset-calendar:hover {
-    background: #ffffff;
-    color: #dc2626;
-    border-color: rgba(220, 38, 38, 0.3);
-    transform: translateY(-1px);
+  background: #ffffff;
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.3);
+  transform: translateY(-1px);
 }
 
 #reset-calendar:active {
-    transform: scale(0.96);
+  transform: scale(0.96);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: calc(var(--radius) - 2px);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
 @keyframes fall {
@@ -509,7 +642,6 @@ body {
     transform: translateY(110vh) translateX(var(--drift));
   }
 }
-
 
 @keyframes bob {
   0%,
@@ -541,12 +673,27 @@ body {
   }
 }
 
+@media screen and (max-width: 900px) and (orientation: portrait) {
+  .rotate-device-warning {
+    display: flex;
+  }
+}
+
 @media (max-width: 600px) {
+  #main {
+    padding-bottom: 72px;
+  }
+
   #calendar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: auto;
     width: min(90vw, 420px);
     gap: 12px;
+  }
+
+  .advent-timer {
+    padding: 7px 14px;
+    gap: 8px;
   }
 }
 
@@ -558,40 +705,18 @@ body {
   .modal-title {
     font-size: 22px;
   }
-}
 
-@media (max-width: 600px) {
-    #main {
-        padding-bottom: 72px;
-    }
-}
+  .poem-box {
+    padding: 20px 10px 16px;
+    min-height: 300px;
+  }
 
-@media (max-width: 600px) {
-    #calendar {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-rows: auto;
-        width: min(90vw, 420px);
-        gap: 12px;
-    }
+  .poem-box .poem-text {
+    font-size: 14px;
+    gap: 14px;
+  }
 
-    .advent-timer {
-        padding: 7px 14px;
-        gap: 8px;
-    }
-}
-
-@media (max-width: 480px) {
-    .poem-box {
-        padding: 20px 10px 16px;
-        min-height: 300px;
-    }
-
-    .poem-box .poem-text {
-        font-size: 14px;
-        gap: 14px;
-    }
-
-    .poem-box .verse-block {
-        min-height: auto;
-    }
+  .poem-box .verse-block {
+    min-height: auto;
+  }
 }
