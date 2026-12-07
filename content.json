@@ -63,30 +63,74 @@
             }
         ]
     },
-    "5":{
-        "username":"Nill",
-        "media":[
+    "5": {
+        "username": "Nill",
+        "media": [
             {
-                "type":"video",
-                "src":"./assets/Nill.m4v"
+                "type": "video",
+                "src": "./assets/Nill.m4v"
             }
         ]
     },
-    "6":{
-        "username":"Orlando",
-        "media":[
+    "6": {
+        "username": "Orlando",
+        "media": [
             {
-                "type":"image",
-                "src":"./assets/Orlando_1.png"
+                "type": "image",
+                "src": "./assets/Orlando_1.png"
             }
         ]
     },
-    "7":{
-        "username":"Faiafokkusu",
-        "media":[
+    "7": {
+        "username": "Faiafokkusu",
+        "media": [
             {
-                "type":"iframe",
-                "src":"https://xfaiafokkusu.github.io/kiis-christmas-story"
+                "type": "iframe",
+                "src": "https://xfaiafokkusu.github.io/kiis-christmas-story"
+            }
+        ]
+    },
+    "8": {
+        "username": "Orthodox(Catpersons)",
+        "media": [
+            {
+                "type": "fugi",
+                "downloadZip": "./assets/catpersons/catpersons.zip",
+                "states": [
+                    {
+                        "name": "GIF Mode",
+                        "inactive": "./assets/catpersons/[Inactive].gif",
+                        "speaking": "./assets/catpersons/[Speak].gif"
+                    },
+                    {
+                        "name": "Wink & Speak PNG Sequence",
+                        "frameMs": 110,
+                        "inactive": [
+                            "./assets/catpersons/Wink0.png",
+                            "./assets/catpersons/Wink00.png",
+                            "./assets/catpersons/Wink1.png",
+                            "./assets/catpersons/Wink2.png",
+                            "./assets/catpersons/Wink3.png",
+                            "./assets/catpersons/Wink4.png",
+                            "./assets/catpersons/Wink5.png",
+                            "./assets/catpersons/Wink6.png",
+                            "./assets/catpersons/Wink5.png",
+                            "./assets/catpersons/Wink4.png",
+                            "./assets/catpersons/Wink3.png",
+                            "./assets/catpersons/Wink2.png",
+                            "./assets/catpersons/Wink1.png",
+                            "./assets/catpersons/Wink00.png",
+                            "./assets/catpersons/Wink0.png"
+                        ],
+                        "speaking": [
+                            "./assets/catpersons/Speak1.png",
+                            "./assets/catpersons/Speak2.png",
+                            "./assets/catpersons/Speak3.png",
+                            "./assets/catpersons/Speak4.png",
+                            "./assets/catpersons/Speak5.png"
+                        ]
+                    }
+                ]
             }
         ]
     }
