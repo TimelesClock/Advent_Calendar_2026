@@ -15,8 +15,8 @@ let currentDay = 0;
 
 if (today.getFullYear() === 2026) {
     if (today.getMonth() === 11) {
-        currentDay = today.getDate();
-        // currentDay = 25
+        // currentDay = today.getDate();
+        currentDay = 25
     } else if (today > new Date(2026, 11, 25)) {
         currentDay = 25;
     }
@@ -375,6 +375,168 @@ async function createModal(day) {
 
             placeholder.appendChild(playBtn);
             media = placeholder;
+        }
+        if (item.type === 'fugi') {
+            const fugiWrapper = document.createElement('div');
+            fugiWrapper.className = 'modal-image-wrapper';
+
+            const states = item.states || [];
+            let currentIndex = 0;
+            let isSpeaking = false;
+            let autoSimInterval = null;
+            let frameAnimInterval = null;
+            let frameStep = 0;
+
+            const stage = document.createElement('div');
+            stage.style.display = 'flex';
+            stage.style.justifyContent = 'center';
+            stage.style.alignItems = 'center';
+            stage.style.transition = 'transform 0.12s ease, filter 0.15s ease';
+
+            const imgCache = new Map();
+            const getOrCreateImg = (src) => {
+                if (!imgCache.has(src)) {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.style.display = 'none';
+                    stage.appendChild(img);
+                    imgCache.set(src, img);
+                }
+                return imgCache.get(src);
+            };
+
+            states.forEach(s => {
+                const inactiveList = Array.isArray(s.inactive) ? s.inactive : [s.inactive];
+                const speakingList = Array.isArray(s.speaking) ? s.speaking : [s.speaking];
+                [...inactiveList, ...speakingList].forEach(src => {
+                    if (src) getOrCreateImg(src);
+                });
+            });
+
+            let activeImg = null;
+            const showSrc = (src) => {
+                const nextImg = getOrCreateImg(src);
+                if (activeImg === nextImg) return;
+                if (activeImg) activeImg.style.display = 'none';
+                nextImg.style.display = 'block';
+                activeImg = nextImg;
+            };
+
+            const statusLabel = document.createElement('div');
+            statusLabel.style.fontSize = '0.9rem';
+            statusLabel.style.margin = '6px 0';
+
+            function renderFrame() {
+                const current = states[currentIndex];
+                if (!current) return;
+
+                const list = isSpeaking
+                    ? (Array.isArray(current.speaking) ? current.speaking : [current.speaking])
+                    : (Array.isArray(current.inactive) ? current.inactive : [current.inactive]);
+
+                const src = list[frameStep % list.length];
+                showSrc(src);
+            }
+
+            function updateFugiDisplay() {
+                const current = states[currentIndex];
+                if (!current) return;
+
+                frameStep = 0;
+                clearInterval(frameAnimInterval);
+
+                stage.style.transform = isSpeaking ? 'translateY(-6px)' : 'translateY(0)';
+                stage.style.filter = isSpeaking ? 'brightness(1)' : 'brightness(0.75)';
+                statusLabel.textContent = `${current.name || 'State ' + (currentIndex + 1)} — ${isSpeaking ? 'Speaking' : 'Inactive'}`;
+
+                renderFrame();
+
+                const list = isSpeaking
+                    ? (Array.isArray(current.speaking) ? current.speaking : [current.speaking])
+                    : (Array.isArray(current.inactive) ? current.inactive : [current.inactive]);
+
+                if (list.length > 1) {
+                    frameAnimInterval = setInterval(() => {
+                        frameStep++;
+                        renderFrame();
+                    }, current.frameMs || 120);
+                }
+            }
+
+            const controls = document.createElement('div');
+            controls.style.display = 'flex';
+            controls.style.flexWrap = 'wrap';
+            controls.style.gap = '8px';
+            controls.style.justifyContent = 'center';
+            controls.style.marginTop = '8px';
+
+            const speakBtn = document.createElement('button');
+            speakBtn.type = 'button';
+            speakBtn.className = 'btn';
+            speakBtn.textContent = 'Hold to Speak';
+            speakBtn.addEventListener('pointerdown', () => {
+                isSpeaking = true;
+                updateFugiDisplay();
+            });
+            const stopSpeaking = () => {
+                if (!isSpeaking || autoSimInterval) return;
+                isSpeaking = false;
+                updateFugiDisplay();
+            };
+            speakBtn.addEventListener('pointerup', stopSpeaking);
+            speakBtn.addEventListener('pointerleave', stopSpeaking);
+
+            const autoBtn = document.createElement('button');
+            autoBtn.type = 'button';
+            autoBtn.className = 'btn';
+            autoBtn.textContent = 'Simulate Talking: Off';
+            autoBtn.addEventListener('click', () => {
+                if (autoSimInterval) {
+                    clearInterval(autoSimInterval);
+                    autoSimInterval = null;
+                    isSpeaking = false;
+                    autoBtn.textContent = 'Simulate Talking: Off';
+                    updateFugiDisplay();
+                } else {
+                    autoBtn.textContent = 'Simulate Talking: On';
+                    autoSimInterval = setInterval(() => {
+                        isSpeaking = !isSpeaking;
+                        updateFugiDisplay();
+                    }, 900);
+                }
+            });
+
+            controls.append(speakBtn, autoBtn);
+
+            if (states.length > 1) {
+                const switchBtn = document.createElement('button');
+                switchBtn.type = 'button';
+                switchBtn.className = 'btn';
+                switchBtn.textContent = 'Switch Mode';
+                switchBtn.addEventListener('click', () => {
+                    currentIndex = (currentIndex + 1) % states.length;
+                    updateFugiDisplay();
+                });
+                controls.appendChild(switchBtn);
+            }
+
+            if (item.downloadZip) {
+                const downloadBtn = document.createElement('a');
+                downloadBtn.className = 'btn';
+                downloadBtn.href = item.downloadZip;
+                downloadBtn.download = item.downloadZip.split('/').pop();
+                downloadBtn.textContent = 'Download All (.zip)';
+                controls.appendChild(downloadBtn);
+            }
+
+            fugiWrapper.cleanup = () => {
+                clearInterval(autoSimInterval);
+                clearInterval(frameAnimInterval);
+            };
+
+            updateFugiDisplay();
+            fugiWrapper.append(stage, statusLabel, controls);
+            media = fugiWrapper;
         }
 
         if (media) {
