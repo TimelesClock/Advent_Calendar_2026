@@ -138,6 +138,10 @@
         "username": "SirGrass",
         "media": [
             {
+                "type": "text",
+                "src": "./assets/SirGrass.txt"
+            },
+            {
                 "type": "image",
                 "src": "./assets/SirGrass.png"
             }
