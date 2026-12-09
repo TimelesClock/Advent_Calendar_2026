@@ -16,7 +16,7 @@ let currentDay = 0;
 if (today.getFullYear() === 2026) {
     if (today.getMonth() === 11) {
         currentDay = today.getDate();
-        // currentDay = 25
+        currentDay = 25
     } else if (today > new Date(2026, 11, 25)) {
         currentDay = 25;
     }
@@ -327,8 +327,18 @@ async function createModal(day) {
                 media = createPoemElement(parsedPoem);
             } else {
                 media = document.createElement('div');
-                media.classList.add('modal-text');
-                media.innerText = rawText;
+                media.classList.add('additional-message-container');
+
+                const readButton = document.createElement('button');
+                readButton.type = 'button';
+                readButton.className = 'btn show-original-btn';
+                readButton.textContent = 'Read Additional Message';
+
+                readButton.addEventListener('click', () => {
+                    createAdditionalMessage(item.src, readButton);
+                });
+
+                media.appendChild(readButton);
             }
         }
 
@@ -577,6 +587,23 @@ async function createModal(day) {
     container.innerHTML = '';
     container.appendChild(modal);
     container.style.display = 'flex';
+}
+
+async function createAdditionalMessage(src, button) {
+    const response = await fetch(src);
+
+    if (!response.ok) {
+        throw new Error('Failed to load additional message');
+    }
+
+    const rawText = await response.text();
+
+    const message = document.createElement('div');
+    message.className = 'modal-text additional-message';
+    message.textContent = rawText;
+
+    button.parentElement.appendChild(message);
+    button.disabled = true;
 }
 
 function openIframeOverlay(src) {

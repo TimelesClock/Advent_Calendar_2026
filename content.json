@@ -91,7 +91,7 @@
         ]
     },
     "8": {
-        "username": "Orthodox(Catpersons)",
+        "username": "Orthofox (Catpersons)",
         "media": [
             {
                 "type": "fugi",
@@ -138,12 +138,12 @@
         "username": "SirGrass",
         "media": [
             {
-                "type": "text",
-                "src": "./assets/SirGrass.txt"
-            },
-            {
                 "type": "image",
                 "src": "./assets/SirGrass.png"
+            },
+            {
+                "type": "text",
+                "src": "./assets/SirGrass.txt"
             }
         ]
     }
