@@ -146,5 +146,14 @@
                 "src": "./assets/SirGrass.txt"
             }
         ]
+    },
+        "10": {
+        "username": "KANE",
+        "media": [
+            {
+                "type": "image",
+                "src": "./assets/Kane.png"
+            },
+        ]
     }
 }
